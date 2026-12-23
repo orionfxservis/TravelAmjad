@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRAVEL AMJAD – Explore. Discover. Live The Journey.</title>
+    <meta
+      name="description"
+      content="Explore breathtaking destinations, editorial travel stories, documentary photography, and cinematic travel videos with Travel Amjad."
+    />
+    <meta property="og:title" content="TRAVEL AMJAD – Explore. Discover. Live The Journey." />
+    <meta
+      property="og:description"
+      content="Discover breathtaking destinations, unforgettable experiences, photography albums, and travel stories from every corner of the world."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/images/hero-alpine-valley.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TRAVEL AMJAD – Explore. Discover. Live The Journey." />
+    <meta
+      name="twitter:description"
+      content="Personal travel blog, documentary photography portfolio, experience journal, and video gallery."
+    />
+    <meta name="twitter:image" content="./assets/images/hero-alpine-valley.jpg" />
+    <meta name="theme-color" content="#F8F8F2" />
+
+    <!-- Editorial Google Fonts: Playfair Display + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <script type="application/ld+json" id="base-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "TRAVEL AMJAD",
+            "description": "Personal travel blog, travel photography portfolio, experience journal, and video gallery."
+          },
+          {
+            "@type": "Person",
+            "name": "Amjad",
+            "jobTitle": "Travel Writer & Photographer",
+            "brand": {
+              "@type": "Brand",
+              "name": "TRAVEL AMJAD"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <!-- Sticky Responsive Top Navigation -->
+      <header class="site-header" id="site-header">
+        <div class="container header-inner">
+          <!-- Zone 1: Brand Wordmark -->
+          <a href="#/" class="brand-link" data-nav="/">
+            <svg
+              class="icon icon-brand"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+            <span class="brand-name" id="header-site-name">TRAVEL AMJAD</span>
+          </a>
+
+          <!-- Zone 2: Clean Single-Line Navigation Links -->
+          <nav aria-label="Primary navigation" class="desktop-nav" id="desktop-nav">
+            <a href="#/" class="nav-link" data-nav="/">Home</a>
+            <a href="#/destinations" class="nav-link" data-nav="/destinations">Destinations</a>
+            <a href="#/stories" class="nav-link" data-nav="/stories">Travel Stories</a>
+            <a href="#/gallery" class="nav-link" data-nav="/gallery">Gallery</a>
+            <a href="#/videos" class="nav-link" data-nav="/videos">Videos</a>
+            <a href="#/about" class="nav-link" data-nav="/about">About</a>
+            <a href="#blog-section" class="nav-link" data-nav="/#blog-section">Blog</a>
+            <a href="#/contact" class="nav-link" data-nav="/contact">Contact</a>
+          </nav>
+
+          <!-- Zone 3: Prominent Primary Action + Mobile Trigger -->
+          <div class="header-actions">
+            <a href="#/destinations" class="btn btn-primary btn-nav-cta" data-nav="/destinations">
+              Explore
+            </a>
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              class="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <svg
+                id="mobile-icon-menu"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+              <svg
+                id="mobile-icon-close"
+                class="icon hidden"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer hidden" aria-hidden="true">
+          <nav aria-label="Mobile navigation" class="mobile-nav-list">
+            <a href="#/" class="mobile-nav-link" data-nav="/">Home</a>
+            <a href="#/destinations" class="mobile-nav-link" data-nav="/destinations">Destinations</a>
+            <a href="#/stories" class="mobile-nav-link" data-nav="/stories">Travel Stories</a>
+            <a href="#/gallery" class="mobile-nav-link" data-nav="/gallery">Gallery</a>
+            <a href="#/videos" class="mobile-nav-link" data-nav="/videos">Videos</a>
+            <a href="#/about" class="mobile-nav-link" data-nav="/about">About</a>
+            <a href="#blog-section" class="mobile-nav-link" data-nav="/#blog-section">Blog</a>
+            <a href="#/contact" class="mobile-nav-link" data-nav="/contact">Contact</a>
+            <div class="mobile-nav-cta-wrap">
+              <a
+                href="#/destinations"
+                class="btn btn-primary btn-full"
+                data-nav="/destinations"
+              >
+                Explore Destinations
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Reading Progress Bar (shown on Story Details page) -->
+      <div id="read-progress-track" class="read-progress-track hidden" aria-hidden="true">
+        <div id="read-progress-fill" class="read-progress-fill"></div>
+      </div>
+
+      <!-- Dynamic Page Container -->
+      <div id="app-main" class="app-main"></div>
+
+      <!-- Footer -->
+      <footer id="site-footer" class="site-footer"></footer>
+    </div>
+
+    <!-- Full-Screen Photo Lightbox Modal -->
+    <div
+      id="lightbox-modal"
+      class="modal-backdrop modal-dark hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Full-screen photography viewer"
+    >
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter tabular-nums">1 / 1</span>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="icon-circle-btn icon-circle-dark"
+          aria-label="Close lightbox"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="lightbox-nav lightbox-prev"
+        aria-label="Previous photograph"
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img" referrerpolicy="no-referrer" />
+        <div class="lightbox-caption">
+          <p id="lightbox-meta" class="lightbox-meta"></p>
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <p id="lightbox-desc" class="lightbox-desc"></p>
+          <p id="lightbox-exif" class="lightbox-exif tabular-nums"></p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="lightbox-next"
+        class="lightbox-nav lightbox-next"
+        aria-label="Next photograph"
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- YouTube Video Cinema Modal -->
+    <div
+      id="video-modal"
+      class="modal-backdrop modal-dark hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Travel video player"
+    >
+      <div class="video-modal-card" id="video-modal-card">
+        <div class="video-modal-header">
+          <div>
+            <p id="video-modal-meta" class="video-modal-meta tabular-nums"></p>
+            <h3 id="video-modal-title" class="video-modal-title"></h3>
+          </div>
+          <button
+            type="button"
+            id="video-modal-close"
+            class="icon-circle-btn icon-circle-dark"
+            aria-label="Close video player"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="video-embed-frame">
+          <iframe
+            id="video-modal-iframe"
+            src=""
+            title="Travel Amjad video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p id="video-modal-desc" class="video-modal-desc"></p>
+      </div>
+    </div>
+
+    <!-- Experience Reflection Modal -->
+    <div
+      id="experience-modal"
+      class="modal-backdrop modal-soft hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Travel experience reflection"
+    >
+      <div class="experience-modal-card" id="experience-modal-card">
+        <div class="experience-modal-media">
+          <img id="exp-modal-img" src="" alt="" referrerpolicy="no-referrer" />
+          <button
+            type="button"
+            id="exp-modal-close"
+            class="icon-circle-btn icon-circle-light experience-modal-close"
+            aria-label="Close reflection"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="experience-modal-body">
+          <p id="exp-modal-meta" class="meta-bronze"></p>
+          <h3 id="exp-modal-title" class="experience-modal-title"></h3>
+          <p id="exp-modal-reflection" class="experience-modal-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

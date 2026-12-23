@@ -1,0 +1,6 @@
+{
+  "name": "Travel Amjad",
+  "description": "Travel Amjad – Explore. Discover. Live The Journey. A personal travel blog, photography portfolio, experience journal, and video gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
