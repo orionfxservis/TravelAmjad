@@ -10,6 +10,9 @@
      1. Assets & Default Editable Content
      ======================================================================== */
   const ASSET_IMAGES = {
+    heroSlide1: './assets/images/hero-slide-1.png',
+    heroSlide2: './assets/images/hero-slide-2.png',
+    heroSlide3: './assets/images/hero-slide-3.png',
     heroAlpine: './assets/images/hero-alpine-valley.jpg',
     kyotoBamboo: './assets/images/dest-kyoto-bamboo.jpg',
     amalfiCoast: './assets/images/dest-amalfi-coast.jpg',
@@ -17,6 +20,25 @@
     icelandHighlands: './assets/images/dest-iceland-highlands.jpg',
     portraitPhotographer: './assets/images/portrait-travel-photographer.jpg',
   };
+
+  const DEFAULT_HERO_SLIDES = [
+    {
+      src: ASSET_IMAGES.heroSlide1,
+      alt: 'Travel Amjad banner featuring alpine peaks, turquoise lake, and traveler overlooking mountain scenery',
+    },
+    {
+      src: ASSET_IMAGES.heroSlide2,
+      alt: 'Jagged Karakoram snow peaks rising above a braided glacial river and lush green meadow',
+    },
+    {
+      src: ASSET_IMAGES.heroSlide3,
+      alt: 'Luminous turquoise mountain lake framed by steep sunlit cliffs and rocky shoreline',
+    },
+    {
+      src: ASSET_IMAGES.heroAlpine,
+      alt: 'Cinematic alpine landscape overlooking snow-dusted mountains and turquoise river valley at golden hour',
+    },
+  ];
 
   const STORAGE_KEYS = {
     catalog: 'travel_amjad_static_catalog_v1',
@@ -753,7 +775,64 @@
       photos: [],
       index: -1,
     },
+    hero: {
+      index: 0,
+      timerId: null,
+    },
   };
+
+  function getHeroSlides() {
+    const customHero = state.data.settings.heroImage;
+    const slides = DEFAULT_HERO_SLIDES.slice();
+    if (
+      customHero &&
+      customHero !== ASSET_IMAGES.heroAlpine &&
+      !slides.some((item) => item.src === customHero)
+    ) {
+      slides.unshift({
+        src: customHero,
+        alt: state.data.settings.heroHeading || 'Travel Amjad featured landscape',
+      });
+    }
+    return slides;
+  }
+
+  function applyHeroSlide(nextIndex) {
+    const slideEls = document.querySelectorAll('#hero-slideshow .hero-slide');
+    const indicatorEls = document.querySelectorAll('#hero-indicators .hero-indicator');
+    if (!slideEls.length) return;
+    const total = slideEls.length;
+    state.hero.index = ((nextIndex % total) + total) % total;
+
+    slideEls.forEach(function (el, idx) {
+      el.classList.toggle('is-active', idx === state.hero.index);
+    });
+    indicatorEls.forEach(function (btn, idx) {
+      const isCurrent = idx === state.hero.index;
+      btn.classList.toggle('is-active', isCurrent);
+      if (isCurrent) {
+        btn.setAttribute('aria-current', 'true');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function stopHeroSlideshow() {
+    if (state.hero.timerId !== null) {
+      window.clearInterval(state.hero.timerId);
+      state.hero.timerId = null;
+    }
+  }
+
+  function startHeroSlideshow() {
+    stopHeroSlideshow();
+    const slideEls = document.querySelectorAll('#hero-slideshow .hero-slide');
+    if (slideEls.length <= 1) return;
+    state.hero.timerId = window.setInterval(function () {
+      applyHeroSlide(state.hero.index + 1);
+    }, 5200);
+  }
 
   /* ========================================================================
      4. Security & Formatting Utilities
@@ -1356,13 +1435,27 @@
     // Store current gallery list for lightbox indexing
     window.__homeGalleryList = filteredGallery;
 
+    const heroSlides = getHeroSlides();
+    if (state.hero.index >= heroSlides.length) state.hero.index = 0;
+
     return (
       '<main>' +
-      /* 1. HERO BANNER */
+      /* 1. HERO BANNER (Smooth Continuous Dissolve Slideshow) */
       '<section class="hero">' +
-      '<img src="' +
-      escapeHtml(safeUrl(s.heroImage, ASSET_IMAGES.heroAlpine)) +
-      '" alt="Cinematic alpine landscape overlooking snow-dusted mountains and turquoise river valley at golden hour" class="hero-bg" referrerpolicy="no-referrer" />' +
+      '<div class="hero-slideshow" id="hero-slideshow">' +
+      heroSlides
+        .map(
+          (slide, idx) =>
+            '<img src="' +
+            escapeHtml(safeUrl(slide.src, ASSET_IMAGES.heroSlide1)) +
+            '" alt="' +
+            escapeHtml(slide.alt) +
+            '" class="hero-slide' +
+            (idx === state.hero.index ? ' is-active' : '') +
+            '" referrerpolicy="no-referrer" />'
+        )
+        .join('') +
+      '</div>' +
       '<div class="hero-scrim" aria-hidden="true"></div>' +
       '<div class="container hero-content">' +
       '<div class="hero-copy">' +
@@ -1387,6 +1480,22 @@
       '<span>Scroll</span>' +
       ICONS.chevronDown +
       '</a>' +
+      '<div class="hero-indicators" id="hero-indicators" role="tablist" aria-label="Hero slideshow controls">' +
+      heroSlides
+        .map(
+          (_, idx) =>
+            '<button type="button" class="hero-indicator' +
+            (idx === state.hero.index ? ' is-active' : '') +
+            '" data-hero-slide="' +
+            idx +
+            '" aria-label="Show hero image ' +
+            (idx + 1) +
+            '"' +
+            (idx === state.hero.index ? ' aria-current="true"' : '') +
+            '></button>'
+        )
+        .join('') +
+      '</div>' +
       '</section>' +
       /* 2. WELCOME TO TRAVEL AMJAD */
       '<section id="welcome-section" class="section bg-ivory">' +
@@ -3279,6 +3388,12 @@
     renderFooter();
     updateNavActiveStates();
 
+    if (path === '/' || path === '/home') {
+      startHeroSlideshow();
+    } else {
+      stopHeroSlideshow();
+    }
+
     if (section) {
       scrollToSection(section);
     } else {
@@ -3421,6 +3536,15 @@
     if (scrollEl) {
       e.preventDefault();
       scrollToSection(scrollEl.getAttribute('data-scroll'));
+      return;
+    }
+
+    // Hero Slideshow Indicator Click
+    const heroSlideBtn = target.closest('[data-hero-slide]');
+    if (heroSlideBtn) {
+      const idx = parseInt(heroSlideBtn.getAttribute('data-hero-slide') || '0', 10);
+      applyHeroSlide(idx);
+      startHeroSlideshow();
       return;
     }
 
